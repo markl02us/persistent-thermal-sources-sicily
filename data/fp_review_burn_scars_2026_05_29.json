@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:36:09.486571+00:00",
+  "generated_at": "2026-12-28T11:46:37.794308+00:00",
   "method": "Full-roster burn-scar fusion (v1.3.0 proxy-upgraded): Sentinel-2 L2A NBR + Landsat C2 L2 NBR + Sentinel-1 RTC SAR + MODIS-09A1 SR NBR + HLS L30/S30 NBR + MODIS-14A1 active-fire + MODIS-11A1 LST anomaly + Sentinel-3 SLSTR FRP (REAL per-pixel FRP via netcdf) + Sentinel-3 SLSTR LST (scene-count) + Sentinel-5P TROPOMI CO/NO2 (REAL per-pixel column anomaly, 2\u03c3 vs 30d baseline) + VIIRS VNP14IMG 375m active-fire (REAL per-granule HDF5 FP read, conf>=7) + VIIRS VNP46A1 Black Marble (REAL per-granule HDF5 DNB radiance ratio) + MTG FCI L1c DGX-cache file-count signal. has_scar_fused = >=1 agreer (optical NBR, SAR, LST, AF, TROPOMI). persistence_signal = BM post/pre>=0.9 (persistent NL). combustion_signal = TROPOMI 2\u03c3 anomaly on CO or NO2. + Sentinel-3 OLCI L2 OTCI/GIFAPAR vegetation-index dropoff (OTCI<=-0.5 OR GIFAPAR<=-0.15 over cell AOI = ndvi_dropoff).",
   "aoi_box_m": 500,
   "cloud_max_pct": 50,
@@ -87,13 +87,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 7,
+    "n_sensors_usable": 6,
     "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
       "modis_sr_nbr"
     ],
     "confidence": "low",
-    "evidence": "MODIS-SR dNBR=0.4158; S1 dVV=-0.166dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=-13.17/-2.76; BM-pers=1.246",
+    "evidence": "MODIS-SR dNBR=0.4158; S1 dVV=-0.166dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=-13.17/-2.76",
     "hls_nbr": {
       "status": "no_data",
       "scenes_pre": 0,
@@ -121,7 +121,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 36.5
+      "sec": 13.3
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -159,35 +159,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 138.9
+      "sec": 176.9
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 30,
-      "n_granules_pulled": 1,
-      "n_granules_failed": 1,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 18.3
+      "sec": 1.5
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.4207,
-      "persistence_ratio": 1.246,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 9.6
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 1.3
     },
     "mtg_fci": {
       "status": "no_data",
@@ -200,7 +190,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -292,13 +282,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
       "s2_nbr"
     ],
     "confidence": "low",
-    "evidence": "S2 dNBR=0.3783; LS dNBR=0.2507; HLS dNBR=0.1904; MODIS-SR dNBR=0.1592; S1 dVV=-0.357dB; MODIS-LST \u0394=6.72K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-21.54; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3783; LS dNBR=0.2507; HLS dNBR=0.1904; MODIS-SR dNBR=0.1592; S1 dVV=-0.357dB; MODIS-LST \u0394=6.72K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-21.54",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -334,7 +324,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 30.9
+      "sec": 8.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -366,35 +356,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 143.9
+      "sec": 182.8
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.3
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 5.5
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -407,7 +387,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -499,14 +479,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "s2_nbr",
       "hls_nbr"
     ],
     "confidence": "medium",
-    "evidence": "S2 dNBR=0.3623; LS dNBR=0.1638; HLS dNBR=0.2903; MODIS-SR dNBR=0.2443; S1 dVV=-0.123dB; MODIS-LST \u0394=6.72K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-33.08; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3623; LS dNBR=0.1638; HLS dNBR=0.2903; MODIS-SR dNBR=0.2443; S1 dVV=-0.123dB; MODIS-LST \u0394=6.72K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-33.08",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -542,7 +522,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 12.5
+      "sec": 16.9
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -574,35 +554,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 127.2
+      "sec": 172.9
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.8
+      "sec": 1.5
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.9
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 1.3
     },
     "mtg_fci": {
       "status": "no_data",
@@ -615,7 +585,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -701,13 +671,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 7,
+    "n_sensors_usable": 6,
     "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
       "modis_sr_nbr"
     ],
     "confidence": "low",
-    "evidence": "MODIS-SR dNBR=0.2762; S1 dVV=-0.033dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-5.68; BM-pers=1.246",
+    "evidence": "MODIS-SR dNBR=0.2762; S1 dVV=-0.033dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-5.68",
     "hls_nbr": {
       "status": "no_data",
       "scenes_pre": 0,
@@ -735,7 +705,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 4.2
+      "sec": 11.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -767,35 +737,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 136.6
+      "sec": 183.8
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 30,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 6.1
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.4207,
-      "persistence_ratio": 1.246,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.7
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -808,7 +768,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -900,7 +860,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 10,
+    "n_sensors_usable": 9,
     "n_sensors_agree_scar": 3,
     "sensors_agreeing": [
       "s2_nbr",
@@ -908,7 +868,7 @@
       "modis_sr_nbr"
     ],
     "confidence": "high",
-    "evidence": "S2 dNBR=0.3963; LS dNBR=0.2885; HLS dNBR=0.2364; MODIS-SR dNBR=0.3476; S1 dVV=0.532dB; MODIS-LST \u0394=8.83K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3963; LS dNBR=0.2885; HLS dNBR=0.2364; MODIS-SR dNBR=0.3476; S1 dVV=0.532dB; MODIS-LST \u0394=8.83K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -944,7 +904,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 34.2
+      "sec": 10.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -970,35 +930,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 148.4
+      "sec": 182.8
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.0
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.3
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -1011,7 +961,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -1103,7 +1053,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 4,
     "sensors_agreeing": [
       "s2_nbr",
@@ -1112,7 +1062,7 @@
       "olci_veg_dropoff"
     ],
     "confidence": "very_high",
-    "evidence": "S2 dNBR=0.3779; LS dNBR=0.1837; HLS dNBR=0.4209; MODIS-SR dNBR=0.3419; S1 dVV=0.059dB; MODIS-LST \u0394=9.46K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-8.67; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3779; LS dNBR=0.1837; HLS dNBR=0.4209; MODIS-SR dNBR=0.3419; S1 dVV=0.059dB; MODIS-LST \u0394=9.46K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-8.67",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -1148,7 +1098,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 8.1
+      "sec": 11.0
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -1180,35 +1130,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 132.2
+      "sec": 184.2
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 3.9
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.5
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -1221,7 +1161,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -1313,14 +1253,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 9,
+    "n_sensors_usable": 8,
     "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "hls_nbr",
       "s1_rtc"
     ],
     "confidence": "medium",
-    "evidence": "S2 dNBR=-0.0139; LS dNBR=0.0196; HLS dNBR=1.0702; MODIS-SR dNBR=0.2075; S1 dVV=-3.854dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; BM-pers=1.064",
+    "evidence": "S2 dNBR=-0.0139; LS dNBR=0.0196; HLS dNBR=1.0702; MODIS-SR dNBR=0.2075; S1 dVV=-3.854dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -1351,7 +1291,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 37.3
+      "sec": 10.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -1377,35 +1317,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 145.8
+      "sec": 180.3
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.1
+      "sec": 1.5
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.6
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.6
     },
     "mtg_fci": {
       "status": "no_data",
@@ -1418,7 +1348,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -1510,7 +1440,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 10,
+    "n_sensors_usable": 9,
     "n_sensors_agree_scar": 4,
     "sensors_agreeing": [
       "modis_sr_nbr",
@@ -1519,7 +1449,7 @@
       "tropomi_combustion"
     ],
     "confidence": "very_high",
-    "evidence": "S2 dNBR=-0.0095; LS dNBR=-0.0054; HLS dNBR=0.8109; MODIS-SR dNBR=0.4174; S1 dVV=-3.245dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=6.76/7.98; BM-pers=1.064",
+    "evidence": "S2 dNBR=-0.0095; LS dNBR=-0.0054; HLS dNBR=0.8109; MODIS-SR dNBR=0.4174; S1 dVV=-3.245dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=6.76/7.98",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -1550,7 +1480,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 36.3
+      "sec": 10.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -1588,35 +1518,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 142.2
+      "sec": 185.4
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 1,
-      "n_granules_failed": 1,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 17.2
+      "sec": 1.1
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.1
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.4
     },
     "mtg_fci": {
       "status": "no_data",
@@ -1629,7 +1549,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -1701,7 +1621,7 @@
     },
     "status": "no_data",
     "has_scar_fused": true,
-    "n_sensors_usable": 7,
+    "n_sensors_usable": 6,
     "n_sensors_agree_scar": 3,
     "sensors_agreeing": [
       "modis_sr_nbr",
@@ -1709,7 +1629,7 @@
       "olci_veg_dropoff"
     ],
     "confidence": "high",
-    "evidence": "MODIS-SR dNBR=0.2952; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/20.35; BM-pers=2.614",
+    "evidence": "MODIS-SR dNBR=0.2952; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/20.35",
     "hls_nbr": {
       "status": "no_data",
       "scenes_pre": 0,
@@ -1737,7 +1657,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 47.5
+      "sec": 15.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -1769,35 +1689,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 99.0
+      "sec": 197.0
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 30,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 3.7
+      "sec": 1.0
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.8823,
-      "persistence_ratio": 2.614,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 5.9
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "ok",
@@ -1810,7 +1720,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -1896,13 +1806,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 8,
+    "n_sensors_usable": 7,
     "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
       "tropomi_combustion"
     ],
     "confidence": "low",
-    "evidence": "HLS dNBR=0.2322; MODIS-SR dNBR=0.1359; S1 dVV=0.126dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=54.18/2.04; BM-pers=1.246",
+    "evidence": "HLS dNBR=0.2322; MODIS-SR dNBR=0.1359; S1 dVV=0.126dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=54.18/2.04",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -1933,7 +1843,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 41.8
+      "sec": 39.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -1971,35 +1881,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 105.9
+      "sec": 164.8
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 30,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.0
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.4207,
-      "persistence_ratio": 1.246,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.7
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -2012,7 +1912,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -2104,7 +2004,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 4,
     "sensors_agreeing": [
       "s2_nbr",
@@ -2113,7 +2013,7 @@
       "olci_veg_dropoff"
     ],
     "confidence": "very_high",
-    "evidence": "S2 dNBR=0.3252; LS dNBR=0.2083; HLS dNBR=0.3683; MODIS-SR dNBR=0.3933; S1 dVV=0.278dB; MODIS-LST \u0394=9.9K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-9.5; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3252; LS dNBR=0.2083; HLS dNBR=0.3683; MODIS-SR dNBR=0.3933; S1 dVV=0.278dB; MODIS-LST \u0394=9.9K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-9.5",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -2149,7 +2049,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 52.8
+      "sec": 27.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -2181,35 +2081,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 72.7
+      "sec": 177.0
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 1,
-      "n_granules_failed": 1,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 8.8
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.5
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -2222,7 +2112,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -2314,7 +2204,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 9,
+    "n_sensors_usable": 8,
     "n_sensors_agree_scar": 3,
     "sensors_agreeing": [
       "modis_sr_nbr",
@@ -2322,7 +2212,7 @@
       "s1_rtc"
     ],
     "confidence": "high",
-    "evidence": "S2 dNBR=-0.0072; LS dNBR=-0.0233; HLS dNBR=0.3812; MODIS-SR dNBR=0.67; S1 dVV=-2.318dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; BM-pers=1.064",
+    "evidence": "S2 dNBR=-0.0072; LS dNBR=-0.0233; HLS dNBR=0.3812; MODIS-SR dNBR=0.67; S1 dVV=-2.318dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -2353,7 +2243,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 50.9
+      "sec": 39.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -2379,35 +2269,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 80.7
+      "sec": 165.6
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 3.5
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.7
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -2420,7 +2300,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -2500,15 +2380,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 10,
-    "n_sensors_agree_scar": 3,
+    "n_sensors_usable": 9,
+    "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "s2_nbr",
-      "modis_sr_nbr",
-      "olci_veg_dropoff"
+      "modis_sr_nbr"
     ],
-    "confidence": "high",
-    "evidence": "S2 dNBR=0.2858; LS dNBR=0.1841; HLS dNBR=0.1373; MODIS-SR dNBR=0.3765; S1 dVV=0.233dB; MODIS-LST \u0394=6.52K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; BM-pers=1.064",
+    "confidence": "medium",
+    "evidence": "S2 dNBR=0.2858; LS dNBR=0.1841; HLS dNBR=0.1373; MODIS-SR dNBR=0.3765; S1 dVV=0.233dB; MODIS-LST \u0394=6.52K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -2544,7 +2423,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 37.0
+      "sec": 17.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -2570,35 +2449,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 116.2
+      "sec": 184.8
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 3.9
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.3
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.4
     },
     "mtg_fci": {
       "status": "no_data",
@@ -2611,26 +2480,12 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
-      "status": "ok",
-      "n_pre_scenes": 6,
-      "n_post_scenes": 6,
-      "otci_pre_med": 1.446,
-      "otci_post_med": 1.484,
-      "otci_drop": 0.038,
-      "gifapar_pre_med": 0.376,
-      "gifapar_post_med": 0.161,
-      "gifapar_drop": -0.215,
-      "ndvi_dropoff": true,
-      "has_scar": true,
-      "thresholds": {
-        "otci_drop_max": -0.5,
-        "gifapar_drop_max": -0.15
-      },
-      "note": "Per-scene OLCI L2 OTCI + GIFAPAR netcdf read (chlorophyll + FAPAR as NDVI-equivalent vegetation health indices); median pre vs post window. drop in OTCI<=-0.5 OR GIFAPAR<=-0.15 = vegetation loss = scar."
+      "status": "no_data",
+      "reason": "missing"
     }
   },
   "phoenix-37_0100-14_9500": {
@@ -2700,15 +2555,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 9,
-    "n_sensors_agree_scar": 3,
+    "n_sensors_usable": 8,
+    "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "modis_sr_nbr",
-      "tropomi_combustion",
-      "olci_veg_dropoff"
+      "tropomi_combustion"
     ],
-    "confidence": "high",
-    "evidence": "S2 dNBR=0.1234; HLS dNBR=0.05; MODIS-SR dNBR=0.4349; S1 dVV=0.449dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=51.62/-1.62; BM-pers=1.381",
+    "confidence": "medium",
+    "evidence": "S2 dNBR=0.1234; HLS dNBR=0.05; MODIS-SR dNBR=0.4349; S1 dVV=0.449dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=51.62/-1.62",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -2739,7 +2593,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 40.9
+      "sec": 22.0
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -2777,35 +2631,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 103.8
+      "sec": 178.4
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 27,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.3
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.4662,
-      "persistence_ratio": 1.381,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.0
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -2818,26 +2662,12 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
-      "status": "ok",
-      "n_pre_scenes": 6,
-      "n_post_scenes": 6,
-      "otci_pre_med": 1.759,
-      "otci_post_med": 1.683,
-      "otci_drop": -0.077,
-      "gifapar_pre_med": 0.462,
-      "gifapar_post_med": 0.289,
-      "gifapar_drop": -0.172,
-      "ndvi_dropoff": true,
-      "has_scar": true,
-      "thresholds": {
-        "otci_drop_max": -0.5,
-        "gifapar_drop_max": -0.15
-      },
-      "note": "Per-scene OLCI L2 OTCI + GIFAPAR netcdf read (chlorophyll + FAPAR as NDVI-equivalent vegetation health indices); median pre vs post window. drop in OTCI<=-0.5 OR GIFAPAR<=-0.15 = vegetation loss = scar."
+      "status": "no_data",
+      "reason": "missing"
     }
   },
   "phoenix-36_9300-14_9100": {
@@ -2907,14 +2737,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 9,
+    "n_sensors_usable": 8,
     "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "s2_nbr",
       "hls_nbr"
     ],
     "confidence": "medium",
-    "evidence": "S2 dNBR=0.3333; HLS dNBR=0.2835; MODIS-SR dNBR=0.2092; S1 dVV=0.423dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=-40.49/-128.39; BM-pers=1.158",
+    "evidence": "S2 dNBR=0.3333; HLS dNBR=0.2835; MODIS-SR dNBR=0.2092; S1 dVV=0.423dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=-40.49/-128.39",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -2945,7 +2775,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 31.7
+      "sec": 26.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -2983,35 +2813,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 111.2
+      "sec": 177.2
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 30,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.6
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.391,
-      "persistence_ratio": 1.158,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 9.9
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -3024,7 +2844,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -3116,14 +2936,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
-    "n_sensors_agree_scar": 2,
+    "n_sensors_usable": 10,
+    "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
-      "s2_nbr",
-      "olci_veg_dropoff"
+      "s2_nbr"
     ],
-    "confidence": "medium",
-    "evidence": "S2 dNBR=0.27; LS dNBR=0.1769; HLS dNBR=0.2531; MODIS-SR dNBR=0.2268; S1 dVV=0.429dB; MODIS-LST \u0394=6.96K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-15.74; BM-pers=1.064",
+    "confidence": "low",
+    "evidence": "S2 dNBR=0.27; LS dNBR=0.1769; HLS dNBR=0.2531; MODIS-SR dNBR=0.2268; S1 dVV=0.429dB; MODIS-LST \u0394=6.96K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-15.74",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -3159,7 +2978,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 36.2
+      "sec": 13.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -3191,35 +3010,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 110.5
+      "sec": 186.8
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 5.6
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.8
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -3232,26 +3041,12 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
-      "status": "ok",
-      "n_pre_scenes": 6,
-      "n_post_scenes": 6,
-      "otci_pre_med": 1.625,
-      "otci_post_med": 1.51,
-      "otci_drop": -0.115,
-      "gifapar_pre_med": 0.309,
-      "gifapar_post_med": 0.132,
-      "gifapar_drop": -0.177,
-      "ndvi_dropoff": true,
-      "has_scar": true,
-      "thresholds": {
-        "otci_drop_max": -0.5,
-        "gifapar_drop_max": -0.15
-      },
-      "note": "Per-scene OLCI L2 OTCI + GIFAPAR netcdf read (chlorophyll + FAPAR as NDVI-equivalent vegetation health indices); median pre vs post window. drop in OTCI<=-0.5 OR GIFAPAR<=-0.15 = vegetation loss = scar."
+      "status": "no_data",
+      "reason": "missing"
     }
   },
   "phoenix-37_2700-14_4300": {
@@ -3324,14 +3119,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "s2_nbr",
       "tropomi_combustion"
     ],
     "confidence": "medium",
-    "evidence": "S2 dNBR=0.3537; LS dNBR=0.1543; HLS dNBR=0.164; MODIS-SR dNBR=0.2377; S1 dVV=0.072dB; MODIS-LST \u0394=6.54K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=16.33/-45.54; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3537; LS dNBR=0.1543; HLS dNBR=0.164; MODIS-SR dNBR=0.2377; S1 dVV=0.072dB; MODIS-LST \u0394=6.54K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=16.33/-45.54",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -3367,7 +3162,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 36.6
+      "sec": 21.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -3405,35 +3200,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 105.7
+      "sec": 183.4
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.6
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.7
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -3446,7 +3231,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -3524,14 +3309,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "s2_nbr",
       "hls_nbr"
     ],
     "confidence": "medium",
-    "evidence": "S2 dNBR=0.2971; LS dNBR=0.1052; HLS dNBR=0.346; MODIS-SR dNBR=-0.0553; S1 dVV=-0.067dB; MODIS-LST \u0394=4.61K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-41.08; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.2971; LS dNBR=0.1052; HLS dNBR=0.346; MODIS-SR dNBR=-0.0553; S1 dVV=-0.067dB; MODIS-LST \u0394=4.61K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-41.08",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -3567,7 +3352,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 49.7
+      "sec": 36.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -3599,35 +3384,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 86.7
+      "sec": 166.9
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 24,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.4
+      "sec": 1.3
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.3
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.4
     },
     "mtg_fci": {
       "status": "no_data",
@@ -3640,7 +3415,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -3718,11 +3493,11 @@
     },
     "status": "ok",
     "has_scar_fused": false,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 0,
     "sensors_agreeing": [],
     "confidence": "none",
-    "evidence": "S2 dNBR=0.1271; LS dNBR=0.0483; HLS dNBR=0.0847; MODIS-SR dNBR=0.1315; S1 dVV=0.189dB; MODIS-LST \u0394=5.62K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-20.22; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.1271; LS dNBR=0.0483; HLS dNBR=0.0847; MODIS-SR dNBR=0.1315; S1 dVV=0.189dB; MODIS-LST \u0394=5.62K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-20.22",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -3758,7 +3533,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 51.3
+      "sec": 45.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -3790,35 +3565,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 95.4
+      "sec": 157.9
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 24,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.4
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.0
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -3831,12 +3596,26 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
-      "status": "no_data",
-      "reason": "missing"
+      "status": "ok",
+      "n_pre_scenes": 6,
+      "n_post_scenes": 6,
+      "otci_pre_med": 1.715,
+      "otci_post_med": 1.638,
+      "otci_drop": -0.077,
+      "gifapar_pre_med": 0.362,
+      "gifapar_post_med": 0.299,
+      "gifapar_drop": -0.063,
+      "ndvi_dropoff": false,
+      "has_scar": false,
+      "thresholds": {
+        "otci_drop_max": -0.5,
+        "gifapar_drop_max": -0.15
+      },
+      "note": "Per-scene OLCI L2 OTCI + GIFAPAR netcdf read (chlorophyll + FAPAR as NDVI-equivalent vegetation health indices); median pre vs post window. drop in OTCI<=-0.5 OR GIFAPAR<=-0.15 = vegetation loss = scar."
     }
   },
   "phoenix-36_9500-14_7900": {
@@ -3909,7 +3688,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 5,
     "sensors_agreeing": [
       "s2_nbr",
@@ -3919,7 +3698,7 @@
       "tropomi_combustion"
     ],
     "confidence": "very_high",
-    "evidence": "S2 dNBR=0.399; LS dNBR=0.3033; HLS dNBR=0.283; MODIS-SR dNBR=0.2809; S1 dVV=-0.193dB; MODIS-LST \u0394=4.27K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/7.39; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.399; LS dNBR=0.3033; HLS dNBR=0.283; MODIS-SR dNBR=0.2809; S1 dVV=-0.193dB; MODIS-LST \u0394=4.27K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/7.39",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -3955,7 +3734,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 55.3
+      "sec": 48.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -3987,35 +3766,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 98.7
+      "sec": 153.6
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 24,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 3.6
+      "sec": 1.5
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.1
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -4028,7 +3797,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -4106,7 +3875,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 10,
+    "n_sensors_usable": 9,
     "n_sensors_agree_scar": 4,
     "sensors_agreeing": [
       "s2_nbr",
@@ -4115,7 +3884,7 @@
       "tropomi_combustion"
     ],
     "confidence": "very_high",
-    "evidence": "S2 dNBR=0.2948; LS dNBR=0.3852; HLS dNBR=0.2571; MODIS-SR dNBR=0.298; S1 dVV=-0.178dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/8.27; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.2948; LS dNBR=0.3852; HLS dNBR=0.2571; MODIS-SR dNBR=0.298; S1 dVV=-0.178dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/8.27",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -4146,7 +3915,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 38.7
+      "sec": 33.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -4178,35 +3947,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 120.6
+      "sec": 171.0
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 24,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 6.0
+      "sec": 1.5
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.7
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -4219,7 +3978,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -4297,7 +4056,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 10,
+    "n_sensors_usable": 9,
     "n_sensors_agree_scar": 3,
     "sensors_agreeing": [
       "modis_sr_nbr",
@@ -4305,7 +4064,7 @@
       "s1_rtc"
     ],
     "confidence": "high",
-    "evidence": "S2 dNBR=-0.0146; LS dNBR=0.0169; HLS dNBR=0.9015; MODIS-SR dNBR=0.5702; S1 dVV=-6.945dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/1.51; BM-pers=1.064",
+    "evidence": "S2 dNBR=-0.0146; LS dNBR=0.0169; HLS dNBR=0.9015; MODIS-SR dNBR=0.5702; S1 dVV=-6.945dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/1.51",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -4336,7 +4095,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 34.4
+      "sec": 17.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -4368,35 +4127,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 115.8
+      "sec": 187.3
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 3.9
+      "sec": 1.0
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.6
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -4409,7 +4158,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -4487,14 +4236,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "s2_nbr",
       "modis_sr_nbr"
     ],
     "confidence": "medium",
-    "evidence": "S2 dNBR=0.3442; LS dNBR=0.2532; HLS dNBR=0.2447; MODIS-SR dNBR=0.3677; S1 dVV=0.411dB; MODIS-LST \u0394=6.68K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-15.95; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3442; LS dNBR=0.2532; HLS dNBR=0.2447; MODIS-SR dNBR=0.3677; S1 dVV=0.411dB; MODIS-LST \u0394=6.68K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-15.95",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -4530,7 +4279,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 36.5
+      "sec": 10.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -4562,35 +4311,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 106.5
+      "sec": 186.8
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.4
+      "sec": 1.0
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.2
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -4603,7 +4342,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -4678,11 +4417,11 @@
     },
     "status": "ok",
     "has_scar_fused": false,
-    "n_sensors_usable": 9,
+    "n_sensors_usable": 8,
     "n_sensors_agree_scar": 0,
     "sensors_agreeing": [],
     "confidence": "none",
-    "evidence": "S2 dNBR=0.139; HLS dNBR=0.1544; MODIS-SR dNBR=0.1205; S1 dVV=0.314dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=-0.12/-37.04; BM-pers=1.381",
+    "evidence": "S2 dNBR=0.139; HLS dNBR=0.1544; MODIS-SR dNBR=0.1205; S1 dVV=0.314dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=-0.12/-37.04",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -4713,7 +4452,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 33.2
+      "sec": 15.3
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -4751,35 +4490,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 102.2
+      "sec": 188.9
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 27,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 5.4
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.4662,
-      "persistence_ratio": 1.381,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.0
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.4
     },
     "mtg_fci": {
       "status": "no_data",
@@ -4792,7 +4521,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -4870,14 +4599,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 10,
+    "n_sensors_usable": 9,
     "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "hls_nbr",
       "s1_rtc"
     ],
     "confidence": "medium",
-    "evidence": "S2 dNBR=-0.0057; LS dNBR=0.0457; HLS dNBR=0.3621; MODIS-SR dNBR=0.0574; S1 dVV=-3.235dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=-1.08/-8.79; BM-pers=1.064",
+    "evidence": "S2 dNBR=-0.0057; LS dNBR=0.0457; HLS dNBR=0.3621; MODIS-SR dNBR=0.0574; S1 dVV=-3.235dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=-1.08/-8.79",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 4,
@@ -4908,7 +4637,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 60.0
+      "sec": 10.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -4946,35 +4675,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 90.9
+      "sec": 181.5
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 5.2
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.2
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.5
     },
     "mtg_fci": {
       "status": "no_data",
@@ -4987,7 +4706,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -5065,7 +4784,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 10,
+    "n_sensors_usable": 9,
     "n_sensors_agree_scar": 4,
     "sensors_agreeing": [
       "modis_sr_nbr",
@@ -5074,7 +4793,7 @@
       "tropomi_combustion"
     ],
     "confidence": "very_high",
-    "evidence": "S2 dNBR=-0.0093; LS dNBR=0.0043; HLS dNBR=0.4709; MODIS-SR dNBR=1.0487; S1 dVV=-5.83dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/17.94; BM-pers=1.064",
+    "evidence": "S2 dNBR=-0.0093; LS dNBR=0.0043; HLS dNBR=0.4709; MODIS-SR dNBR=1.0487; S1 dVV=-5.83dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/17.94",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -5105,7 +4824,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 57.6
+      "sec": 9.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -5137,35 +4856,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 103.2
+      "sec": 181.8
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 3.8
+      "sec": 1.0
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.2
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -5178,7 +4887,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -5256,14 +4965,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "s2_nbr",
       "modis_sr_nbr"
     ],
     "confidence": "medium",
-    "evidence": "S2 dNBR=0.3336; LS dNBR=0.1624; HLS dNBR=0.2696; MODIS-SR dNBR=0.3612; S1 dVV=0.239dB; MODIS-LST \u0394=8.94K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-21.34; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3336; LS dNBR=0.1624; HLS dNBR=0.2696; MODIS-SR dNBR=0.3612; S1 dVV=0.239dB; MODIS-LST \u0394=8.94K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-21.34",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -5299,7 +5008,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 49.7
+      "sec": 8.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -5331,35 +5040,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 89.0
+      "sec": 182.7
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 3.4
+      "sec": 1.3
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.4
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 1.0
     },
     "mtg_fci": {
       "status": "no_data",
@@ -5372,7 +5071,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -5450,7 +5149,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 10,
+    "n_sensors_usable": 9,
     "n_sensors_agree_scar": 3,
     "sensors_agreeing": [
       "hls_nbr",
@@ -5458,7 +5157,7 @@
       "tropomi_combustion"
     ],
     "confidence": "high",
-    "evidence": "S2 dNBR=-0.0109; LS dNBR=0.0345; HLS dNBR=0.2958; MODIS-SR dNBR=-0.2364; S1 dVV=-4.43dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=62.34/-48.99; BM-pers=1.064",
+    "evidence": "S2 dNBR=-0.0109; LS dNBR=0.0345; HLS dNBR=0.2958; MODIS-SR dNBR=-0.2364; S1 dVV=-4.43dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=62.34/-48.99",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 5,
@@ -5489,7 +5188,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 45.5
+      "sec": 10.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -5527,35 +5226,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 104.2
+      "sec": 178.5
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.2
+      "sec": 1.3
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.1
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.4
     },
     "mtg_fci": {
       "status": "no_data",
@@ -5568,7 +5257,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -5643,13 +5332,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 9,
+    "n_sensors_usable": 8,
     "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
       "tropomi_combustion"
     ],
     "confidence": "low",
-    "evidence": "S2 dNBR=0.1051; HLS dNBR=0.2224; MODIS-SR dNBR=0.2605; S1 dVV=0.319dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=54.48/-12.91; BM-pers=1.381",
+    "evidence": "S2 dNBR=0.1051; HLS dNBR=0.2224; MODIS-SR dNBR=0.2605; S1 dVV=0.319dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=54.48/-12.91",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -5680,7 +5369,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 38.8
+      "sec": 11.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -5718,35 +5407,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 106.7
+      "sec": 175.9
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 27,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 3.6
+      "sec": 1.5
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.4662,
-      "persistence_ratio": 1.381,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 8.7
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -5759,7 +5438,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -5840,7 +5519,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 9,
+    "n_sensors_usable": 8,
     "n_sensors_agree_scar": 3,
     "sensors_agreeing": [
       "hls_nbr",
@@ -5848,7 +5527,7 @@
       "tropomi_combustion"
     ],
     "confidence": "high",
-    "evidence": "S2 dNBR=-0.0021; LS dNBR=0.0394; HLS dNBR=0.8255; S1 dVV=-4.976dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/23.2; BM-pers=1.064",
+    "evidence": "S2 dNBR=-0.0021; LS dNBR=0.0394; HLS dNBR=0.8255; S1 dVV=-4.976dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/23.2",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -5879,7 +5558,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 41.8
+      "sec": 18.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -5911,35 +5590,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 112.1
+      "sec": 168.9
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.6
+      "sec": 1.3
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 7.0
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -5952,7 +5621,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -6030,13 +5699,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 9,
+    "n_sensors_usable": 8,
     "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
       "s2_nbr"
     ],
     "confidence": "low",
-    "evidence": "S2 dNBR=0.4995; LS dNBR=0.2277; HLS dNBR=0.1911; MODIS-SR dNBR=0.1777; S1 dVV=-0.503dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; BM-pers=1.381",
+    "evidence": "S2 dNBR=0.4995; LS dNBR=0.2277; HLS dNBR=0.1911; MODIS-SR dNBR=0.1777; S1 dVV=-0.503dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -6067,7 +5736,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 38.9
+      "sec": 20.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -6093,35 +5762,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 118.8
+      "sec": 166.7
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 28,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 5.5
+      "sec": 1.5
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.4662,
-      "persistence_ratio": 1.381,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.0
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -6134,7 +5793,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -6212,13 +5871,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 10,
+    "n_sensors_usable": 9,
     "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
       "tropomi_combustion"
     ],
     "confidence": "low",
-    "evidence": "S2 dNBR=0.2513; LS dNBR=0.2641; HLS dNBR=0.1659; MODIS-SR dNBR=0.1741; S1 dVV=0.153dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/5.6; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.2513; LS dNBR=0.2641; HLS dNBR=0.1659; MODIS-SR dNBR=0.1741; S1 dVV=0.153dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/5.6",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -6249,7 +5908,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 47.0
+      "sec": 14.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -6281,35 +5940,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 121.6
+      "sec": 172.0
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 24,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.7
+      "sec": 1.3
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 5.8
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -6322,7 +5971,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -6400,14 +6049,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "modis_sr_nbr",
       "tropomi_combustion"
     ],
     "confidence": "medium",
-    "evidence": "S2 dNBR=0.2388; LS dNBR=0.1575; HLS dNBR=0.1765; MODIS-SR dNBR=0.2753; S1 dVV=-0.023dB; MODIS-LST \u0394=5.45K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=7.52/-29.58; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.2388; LS dNBR=0.1575; HLS dNBR=0.1765; MODIS-SR dNBR=0.2753; S1 dVV=-0.023dB; MODIS-LST \u0394=5.45K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=7.52/-29.58",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -6443,7 +6092,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 50.0
+      "sec": 15.2
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -6481,35 +6130,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 95.6
+      "sec": 186.4
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.5
+      "sec": 1.2
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.7
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -6522,7 +6161,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -6600,7 +6239,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 5,
     "sensors_agreeing": [
       "s2_nbr",
@@ -6610,7 +6249,7 @@
       "tropomi_combustion"
     ],
     "confidence": "very_high",
-    "evidence": "S2 dNBR=0.3288; LS dNBR=0.326; HLS dNBR=0.3615; MODIS-SR dNBR=0.3095; S1 dVV=-0.085dB; MODIS-LST \u0394=7.39K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/7.15; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3288; LS dNBR=0.326; HLS dNBR=0.3615; MODIS-SR dNBR=0.3095; S1 dVV=-0.085dB; MODIS-LST \u0394=7.39K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/7.15",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -6646,7 +6285,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 62.7
+      "sec": 9.3
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -6678,35 +6317,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 91.3
+      "sec": 192.7
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 24,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 5.2
+      "sec": 0.9
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.1
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -6719,7 +6348,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -6794,11 +6423,11 @@
     },
     "status": "ok",
     "has_scar_fused": false,
-    "n_sensors_usable": 9,
+    "n_sensors_usable": 8,
     "n_sensors_agree_scar": 0,
     "sensors_agreeing": [],
     "confidence": "none",
-    "evidence": "S2 dNBR=0.1626; HLS dNBR=0.1701; MODIS-SR dNBR=0.0809; S1 dVV=0.278dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=-12.22/-1.48; BM-pers=1.047",
+    "evidence": "S2 dNBR=0.1626; HLS dNBR=0.1701; MODIS-SR dNBR=0.0809; S1 dVV=0.278dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=-12.22/-1.48",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -6829,7 +6458,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 49.2
+      "sec": 28.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -6867,35 +6496,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 95.9
+      "sec": 173.1
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 29,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.4
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3534,
-      "persistence_ratio": 1.047,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.5
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -6908,7 +6527,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -6986,7 +6605,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 10,
+    "n_sensors_usable": 9,
     "n_sensors_agree_scar": 3,
     "sensors_agreeing": [
       "modis_sr_nbr",
@@ -6994,7 +6613,7 @@
       "s1_rtc"
     ],
     "confidence": "high",
-    "evidence": "S2 dNBR=0.0097; LS dNBR=0.0197; HLS dNBR=0.6339; MODIS-SR dNBR=1.0719; S1 dVV=-4.958dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-26.8; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.0097; LS dNBR=0.0197; HLS dNBR=0.6339; MODIS-SR dNBR=1.0719; S1 dVV=-4.958dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-26.8",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 5,
@@ -7025,7 +6644,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 43.0
+      "sec": 19.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -7057,35 +6676,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 100.9
+      "sec": 179.9
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 3.6
+      "sec": 1.5
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 8.2
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -7098,7 +6707,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -7176,14 +6785,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 10,
+    "n_sensors_usable": 9,
     "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "hls_nbr",
       "s1_rtc"
     ],
     "confidence": "medium",
-    "evidence": "S2 dNBR=-0.0091; LS dNBR=0.0079; HLS dNBR=0.5843; MODIS-SR dNBR=0.2005; S1 dVV=-6.759dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-22.97; BM-pers=1.064",
+    "evidence": "S2 dNBR=-0.0091; LS dNBR=0.0079; HLS dNBR=0.5843; MODIS-SR dNBR=0.2005; S1 dVV=-6.759dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-22.97",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -7214,7 +6823,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 40.3
+      "sec": 40.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -7246,35 +6855,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 106.8
+      "sec": 160.0
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.7
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 9.1
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -7287,7 +6886,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -7365,7 +6964,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 4,
     "sensors_agreeing": [
       "s2_nbr",
@@ -7374,7 +6973,7 @@
       "tropomi_combustion"
     ],
     "confidence": "very_high",
-    "evidence": "S2 dNBR=0.3603; LS dNBR=0.2622; HLS dNBR=0.3626; MODIS-SR dNBR=0.2922; S1 dVV=0.054dB; MODIS-LST \u0394=9.21K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=95.9/-93.47; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3603; LS dNBR=0.2622; HLS dNBR=0.3626; MODIS-SR dNBR=0.2922; S1 dVV=0.054dB; MODIS-LST \u0394=9.21K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=95.9/-93.47",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -7410,7 +7009,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 40.0
+      "sec": 34.9
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -7448,35 +7047,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 96.2
+      "sec": 166.3
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 24,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.9
+      "sec": 1.0
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.9
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -7489,7 +7078,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -7567,13 +7156,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
       "tropomi_combustion"
     ],
     "confidence": "low",
-    "evidence": "S2 dNBR=0.1421; LS dNBR=0.1693; HLS dNBR=0.118; MODIS-SR dNBR=0.13; S1 dVV=0.023dB; MODIS-LST \u0394=4.48K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=42.39/-18.67; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.1421; LS dNBR=0.1693; HLS dNBR=0.118; MODIS-SR dNBR=0.13; S1 dVV=0.023dB; MODIS-LST \u0394=4.48K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=42.39/-18.67",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -7609,7 +7198,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 49.0
+      "sec": 7.3
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -7647,35 +7236,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 91.7
+      "sec": 195.5
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 24,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.3
+      "sec": 1.3
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 5.5
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -7688,7 +7267,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -7766,7 +7345,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 5,
     "sensors_agreeing": [
       "s2_nbr",
@@ -7776,7 +7355,7 @@
       "tropomi_combustion"
     ],
     "confidence": "very_high",
-    "evidence": "S2 dNBR=0.3883; LS dNBR=0.2855; HLS dNBR=0.3284; MODIS-SR dNBR=0.3583; S1 dVV=-0.085dB; MODIS-LST \u0394=7.41K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=83.2/-23.82; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3883; LS dNBR=0.2855; HLS dNBR=0.3284; MODIS-SR dNBR=0.3583; S1 dVV=-0.085dB; MODIS-LST \u0394=7.41K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=83.2/-23.82",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -7812,7 +7391,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 55.0
+      "sec": 26.3
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -7850,35 +7429,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 103.7
+      "sec": 174.0
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 24,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.2
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.6
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -7891,7 +7460,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -7969,7 +7538,7 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 3,
     "sensors_agreeing": [
       "s2_nbr",
@@ -7977,7 +7546,7 @@
       "tropomi_combustion"
     ],
     "confidence": "high",
-    "evidence": "S2 dNBR=0.2998; LS dNBR=0.1698; HLS dNBR=0.3752; MODIS-SR dNBR=0.2118; S1 dVV=0.012dB; MODIS-LST \u0394=7.23K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=83.2/-87.1; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.2998; LS dNBR=0.1698; HLS dNBR=0.3752; MODIS-SR dNBR=0.2118; S1 dVV=0.012dB; MODIS-LST \u0394=7.23K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=83.2/-87.1",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -8013,7 +7582,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 47.9
+      "sec": 34.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -8051,35 +7620,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 87.7
+      "sec": 161.9
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 24,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.0
+      "sec": 1.3
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.8
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -8092,7 +7651,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -8170,13 +7729,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
       "tropomi_combustion"
     ],
     "confidence": "low",
-    "evidence": "S2 dNBR=0.2163; LS dNBR=0.1687; HLS dNBR=0.2553; MODIS-SR dNBR=0.0998; S1 dVV=0.099dB; MODIS-LST \u0394=9.74K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=83.2/-28.45; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.2163; LS dNBR=0.1687; HLS dNBR=0.2553; MODIS-SR dNBR=0.0998; S1 dVV=0.099dB; MODIS-LST \u0394=9.74K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=83.2/-28.45",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -8212,7 +7771,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 48.3
+      "sec": 25.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -8250,35 +7809,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 94.9
+      "sec": 168.0
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 24,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.7
+      "sec": 1.3
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 8.1
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -8291,7 +7840,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -8369,11 +7918,11 @@
     },
     "status": "ok",
     "has_scar_fused": false,
-    "n_sensors_usable": 10,
+    "n_sensors_usable": 9,
     "n_sensors_agree_scar": 0,
     "sensors_agreeing": [],
     "confidence": "none",
-    "evidence": "S2 dNBR=0.1598; LS dNBR=0.2439; HLS dNBR=0.1824; MODIS-SR dNBR=0.2172; S1 dVV=-0.112dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-3.83; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.1598; LS dNBR=0.2439; HLS dNBR=0.1824; MODIS-SR dNBR=0.2172; S1 dVV=-0.112dB; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-3.83",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -8404,7 +7953,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 49.6
+      "sec": 41.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -8436,35 +7985,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 89.7
+      "sec": 151.9
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 24,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 5.2
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.9
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -8477,7 +8016,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -8555,13 +8094,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
       "tropomi_combustion"
     ],
     "confidence": "low",
-    "evidence": "S2 dNBR=0.1626; LS dNBR=0.0847; HLS dNBR=0.1363; MODIS-SR dNBR=0.1802; S1 dVV=0.322dB; MODIS-LST \u0394=5.29K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=26.67/-14.46; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.1626; LS dNBR=0.0847; HLS dNBR=0.1363; MODIS-SR dNBR=0.1802; S1 dVV=0.322dB; MODIS-LST \u0394=5.29K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=26.67/-14.46",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -8597,7 +8136,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 39.5
+      "sec": 10.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -8635,35 +8174,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 104.5
+      "sec": 181.8
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.5
+      "sec": 0.9
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.4
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -8676,7 +8205,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -8754,13 +8283,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
       "modis_sr_nbr"
     ],
     "confidence": "low",
-    "evidence": "S2 dNBR=0.2171; LS dNBR=0.194; HLS dNBR=0.1989; MODIS-SR dNBR=0.4194; S1 dVV=0.214dB; MODIS-LST \u0394=9.74K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-7.76; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.2171; LS dNBR=0.194; HLS dNBR=0.1989; MODIS-SR dNBR=0.4194; S1 dVV=0.214dB; MODIS-LST \u0394=9.74K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-7.76",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -8796,7 +8325,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 33.9
+      "sec": 17.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -8828,35 +8357,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 97.5
+      "sec": 175.4
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.0
+      "sec": 1.2
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 8.6
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -8869,7 +8388,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -8947,14 +8466,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "s2_nbr",
       "modis_sr_nbr"
     ],
     "confidence": "medium",
-    "evidence": "S2 dNBR=0.3266; LS dNBR=0.1673; HLS dNBR=0.2696; MODIS-SR dNBR=0.3941; S1 dVV=0.289dB; MODIS-LST \u0394=9.66K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-65.83; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3266; LS dNBR=0.1673; HLS dNBR=0.2696; MODIS-SR dNBR=0.3941; S1 dVV=0.289dB; MODIS-LST \u0394=9.66K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-65.83",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -8990,7 +8509,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 50.8
+      "sec": 19.3
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -9022,35 +8541,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 101.3
+      "sec": 188.4
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 4.2
+      "sec": 1.3
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.6
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -9063,7 +8572,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -9141,14 +8650,14 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 10,
+    "n_sensors_usable": 9,
     "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
       "s2_nbr",
       "hls_nbr"
     ],
     "confidence": "medium",
-    "evidence": "S2 dNBR=0.3734; LS dNBR=0.1921; HLS dNBR=0.3468; MODIS-SR dNBR=0.2426; S1 dVV=-0.444dB; MODIS-LST \u0394=8.76K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.3734; LS dNBR=0.1921; HLS dNBR=0.3468; MODIS-SR dNBR=0.2426; S1 dVV=-0.444dB; MODIS-LST \u0394=8.76K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -9184,7 +8693,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 41.1
+      "sec": 40.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -9210,35 +8719,25 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 103.9
+      "sec": 153.1
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 25,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 3.2
+      "sec": 1.4
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.6
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -9251,7 +8750,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
@@ -9329,13 +8828,13 @@
     },
     "status": "ok",
     "has_scar_fused": true,
-    "n_sensors_usable": 11,
+    "n_sensors_usable": 10,
     "n_sensors_agree_scar": 1,
     "sensors_agreeing": [
       "tropomi_combustion"
     ],
     "confidence": "low",
-    "evidence": "S2 dNBR=0.1062; LS dNBR=0.0587; HLS dNBR=0.0948; MODIS-SR dNBR=0.0597; S1 dVV=0.053dB; MODIS-LST \u0394=4.23K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=26.67/-14.44; BM-pers=1.064",
+    "evidence": "S2 dNBR=0.1062; LS dNBR=0.0587; HLS dNBR=0.0948; MODIS-SR dNBR=0.0597; S1 dVV=0.053dB; MODIS-LST \u0394=4.23K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=26.67/-14.44",
     "hls_nbr": {
       "status": "ok",
       "scenes_pre": 6,
@@ -9371,7 +8870,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 53.7
+      "sec": 63.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -9409,35 +8908,25 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 100.2
+      "sec": 187.0
     },
     "viirs_af": {
       "status": "ok",
       "n_granules_searched": 26,
-      "n_granules_pulled": 2,
-      "n_granules_failed": 0,
+      "n_granules_pulled": 0,
+      "n_granules_failed": 2,
       "n_hits_total": 0,
       "n_high_conf_hits": 0,
       "max_conf": 0,
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 3.8
+      "sec": 1.3
     },
     "black_marble": {
-      "status": "ok",
-      "n_pre_granules": 15,
-      "n_post_granules": 15,
-      "n_pre_reads": 1,
-      "n_post_reads": 1,
-      "pre_median_nw": 0.3376,
-      "post_median_nw": 0.3592,
-      "persistence_ratio": 1.064,
-      "persistent_nightlight": true,
-      "nightlight_extinguished": false,
-      "persistence_signal": true,
-      "note": "Per-granule HDF5 read; DNB at-sensor radiance median ratio. ratio>=0.9 = persistent industrial/urban (FP signal); ratio<=0.7 = signal extinguished (supports transient fire).",
-      "sec": 6.3
+      "status": "no_data",
+      "reason": "no pre granules pulled",
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -9450,7 +8939,7 @@
       "note": "DGX cache file-count signal only (10-min full-disk cadence; Sicily covered by every full-disk scene). Direct band reads skipped \u2014 would require DGX-side scripted netcdf processing.",
       "thermal_signal_available": false
     },
-    "persistence_signal": true,
+    "persistence_signal": false,
     "combustion_signal": true,
     "coverage_only_signals": [],
     "olci_veg_index": {
