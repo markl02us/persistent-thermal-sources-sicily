@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T11:36:25.184362+00:00",
+  "generated_at": "2026-12-31T11:36:54.773309+00:00",
   "method": "Full-roster burn-scar fusion (v1.3.0 proxy-upgraded): Sentinel-2 L2A NBR + Landsat C2 L2 NBR + Sentinel-1 RTC SAR + MODIS-09A1 SR NBR + HLS L30/S30 NBR + MODIS-14A1 active-fire + MODIS-11A1 LST anomaly + Sentinel-3 SLSTR FRP (REAL per-pixel FRP via netcdf) + Sentinel-3 SLSTR LST (scene-count) + Sentinel-5P TROPOMI CO/NO2 (REAL per-pixel column anomaly, 2\u03c3 vs 30d baseline) + VIIRS VNP14IMG 375m active-fire (REAL per-granule HDF5 FP read, conf>=7) + VIIRS VNP46A1 Black Marble (REAL per-granule HDF5 DNB radiance ratio) + MTG FCI L1c DGX-cache file-count signal. has_scar_fused = >=1 agreer (optical NBR, SAR, LST, AF, TROPOMI). persistence_signal = BM post/pre>=0.9 (persistent NL). combustion_signal = TROPOMI 2\u03c3 anomaly on CO or NO2. + Sentinel-3 OLCI L2 OTCI/GIFAPAR vegetation-index dropoff (OTCI<=-0.5 OR GIFAPAR<=-0.15 over cell AOI = ndvi_dropoff).",
   "aoi_box_m": 500,
   "cloud_max_pct": 50,
@@ -121,7 +121,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 11.3
+      "sec": 17.9
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -159,7 +159,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 153.7
+      "sec": 134.5
     },
     "viirs_af": {
       "status": "ok",
@@ -172,12 +172,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.0
+      "sec": 1.1
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 1.0
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -324,7 +324,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 11.2
+      "sec": 9.9
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -356,7 +356,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 153.5
+      "sec": 143.1
     },
     "viirs_af": {
       "status": "ok",
@@ -369,12 +369,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -522,7 +522,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 7.0
+      "sec": 11.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -554,7 +554,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 158.0
+      "sec": 140.1
     },
     "viirs_af": {
       "status": "ok",
@@ -567,12 +567,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.5
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 1.1
     },
     "mtg_fci": {
       "status": "no_data",
@@ -705,7 +705,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 26.0
+      "sec": 12.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -737,7 +737,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 135.9
+      "sec": 140.3
     },
     "viirs_af": {
       "status": "ok",
@@ -750,7 +750,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.1
     },
     "black_marble": {
       "status": "no_data",
@@ -904,7 +904,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 15.2
+      "sec": 10.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -930,7 +930,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 147.1
+      "sec": 146.0
     },
     "viirs_af": {
       "status": "ok",
@@ -943,12 +943,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.6
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -1098,7 +1098,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 12.6
+      "sec": 24.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -1130,7 +1130,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 150.6
+      "sec": 127.3
     },
     "viirs_af": {
       "status": "ok",
@@ -1143,12 +1143,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.0
+      "sec": 1.5
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 1.0
     },
     "mtg_fci": {
       "status": "no_data",
@@ -1291,7 +1291,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 18.8
+      "sec": 9.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -1317,7 +1317,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 143.3
+      "sec": 144.7
     },
     "viirs_af": {
       "status": "ok",
@@ -1330,12 +1330,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.1
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -1480,7 +1480,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 25.9
+      "sec": 11.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -1518,7 +1518,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 135.5
+      "sec": 146.2
     },
     "viirs_af": {
       "status": "ok",
@@ -1531,12 +1531,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.5
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 1.2
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -1657,7 +1657,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 28.5
+      "sec": 20.9
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -1689,7 +1689,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 141.2
+      "sec": 131.6
     },
     "viirs_af": {
       "status": "ok",
@@ -1702,12 +1702,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 1.0
     },
     "mtg_fci": {
       "status": "ok",
@@ -1843,7 +1843,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 24.7
+      "sec": 12.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -1881,7 +1881,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 145.8
+      "sec": 141.9
     },
     "viirs_af": {
       "status": "ok",
@@ -1894,7 +1894,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.0
+      "sec": 1.1
     },
     "black_marble": {
       "status": "no_data",
@@ -2049,7 +2049,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 30.1
+      "sec": 24.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -2081,7 +2081,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 139.2
+      "sec": 127.2
     },
     "viirs_af": {
       "status": "ok",
@@ -2243,7 +2243,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 24.1
+      "sec": 29.3
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -2269,7 +2269,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 146.4
+      "sec": 123.6
     },
     "viirs_af": {
       "status": "ok",
@@ -2282,12 +2282,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.1
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.9
     },
     "mtg_fci": {
       "status": "no_data",
@@ -2424,7 +2424,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 9.1
+      "sec": 14.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -2450,7 +2450,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 162.0
+      "sec": 135.5
     },
     "viirs_af": {
       "status": "ok",
@@ -2463,12 +2463,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -2609,7 +2609,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 27.7
+      "sec": 12.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -2647,7 +2647,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 166.7
+      "sec": 140.5
     },
     "viirs_af": {
       "status": "ok",
@@ -2660,12 +2660,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.1
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -2805,7 +2805,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 22.3
+      "sec": 18.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -2843,7 +2843,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 147.6
+      "sec": 133.7
     },
     "viirs_af": {
       "status": "ok",
@@ -2856,12 +2856,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.5
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.9
     },
     "mtg_fci": {
       "status": "no_data",
@@ -2967,11 +2967,12 @@
     "status": "ok",
     "has_scar_fused": true,
     "n_sensors_usable": 10,
-    "n_sensors_agree_scar": 1,
+    "n_sensors_agree_scar": 2,
     "sensors_agreeing": [
-      "s2_nbr"
+      "s2_nbr",
+      "olci_veg_dropoff"
     ],
-    "confidence": "low",
+    "confidence": "medium",
     "evidence": "S2 dNBR=0.27; LS dNBR=0.1769; HLS dNBR=0.2531; MODIS-SR dNBR=0.2268; S1 dVV=0.429dB; MODIS-LST \u0394=6.96K; MODIS-AF=0; SLSTR-FRP=0hits; VNP14=0hi-conf/0tot; TROPOMI CO/NO2 \u03c3=None/-15.74",
     "hls_nbr": {
       "status": "ok",
@@ -3008,7 +3009,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 16.3
+      "sec": 13.0
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -3040,7 +3041,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 153.3
+      "sec": 141.9
     },
     "viirs_af": {
       "status": "ok",
@@ -3058,7 +3059,7 @@
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 1.0
+      "sec": 0.9
     },
     "mtg_fci": {
       "status": "no_data",
@@ -3075,8 +3076,22 @@
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
-      "status": "no_data",
-      "reason": "missing"
+      "status": "ok",
+      "n_pre_scenes": 6,
+      "n_post_scenes": 6,
+      "otci_pre_med": 1.625,
+      "otci_post_med": 1.51,
+      "otci_drop": -0.115,
+      "gifapar_pre_med": 0.309,
+      "gifapar_post_med": 0.132,
+      "gifapar_drop": -0.177,
+      "ndvi_dropoff": true,
+      "has_scar": true,
+      "thresholds": {
+        "otci_drop_max": -0.5,
+        "gifapar_drop_max": -0.15
+      },
+      "note": "Per-scene OLCI L2 OTCI + GIFAPAR netcdf read (chlorophyll + FAPAR as NDVI-equivalent vegetation health indices); median pre vs post window. drop in OTCI<=-0.5 OR GIFAPAR<=-0.15 = vegetation loss = scar."
     }
   },
   "phoenix-37_2700-14_4300": {
@@ -3192,7 +3207,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 34.3
+      "sec": 17.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -3230,7 +3245,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 135.8
+      "sec": 145.9
     },
     "viirs_af": {
       "status": "ok",
@@ -3243,7 +3258,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
@@ -3382,7 +3397,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 23.1
+      "sec": 26.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -3414,7 +3429,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 149.0
+      "sec": 138.3
     },
     "viirs_af": {
       "status": "ok",
@@ -3427,7 +3442,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.6
     },
     "black_marble": {
       "status": "no_data",
@@ -3449,8 +3464,22 @@
     "combustion_signal": false,
     "coverage_only_signals": [],
     "olci_veg_index": {
-      "status": "no_data",
-      "reason": "missing"
+      "status": "ok",
+      "n_pre_scenes": 6,
+      "n_post_scenes": 6,
+      "otci_pre_med": 1.689,
+      "otci_post_med": 1.651,
+      "otci_drop": -0.038,
+      "gifapar_pre_med": 0.445,
+      "gifapar_post_med": 0.307,
+      "gifapar_drop": -0.138,
+      "ndvi_dropoff": false,
+      "has_scar": false,
+      "thresholds": {
+        "otci_drop_max": -0.5,
+        "gifapar_drop_max": -0.15
+      },
+      "note": "Per-scene OLCI L2 OTCI + GIFAPAR netcdf read (chlorophyll + FAPAR as NDVI-equivalent vegetation health indices); median pre vs post window. drop in OTCI<=-0.5 OR GIFAPAR<=-0.15 = vegetation loss = scar."
     }
   },
   "phoenix-37_1100-14_7100": {
@@ -3563,7 +3592,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 41.3
+      "sec": 36.9
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -3595,7 +3624,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 129.8
+      "sec": 123.9
     },
     "viirs_af": {
       "status": "ok",
@@ -3608,7 +3637,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.8
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
@@ -3750,7 +3779,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 42.5
+      "sec": 15.2
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -3782,7 +3811,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 128.3
+      "sec": 147.9
     },
     "viirs_af": {
       "status": "ok",
@@ -3931,7 +3960,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 25.5
+      "sec": 19.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -3963,7 +3992,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 146.0
+      "sec": 141.7
     },
     "viirs_af": {
       "status": "ok",
@@ -3981,7 +4010,7 @@
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -4111,7 +4140,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 15.1
+      "sec": 12.0
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -4143,7 +4172,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 160.0
+      "sec": 151.8
     },
     "viirs_af": {
       "status": "ok",
@@ -4156,12 +4185,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.7
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.4
     },
     "mtg_fci": {
       "status": "no_data",
@@ -4295,7 +4324,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 39.6
+      "sec": 14.2
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -4327,7 +4356,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 142.9
+      "sec": 150.2
     },
     "viirs_af": {
       "status": "ok",
@@ -4340,12 +4369,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -4468,7 +4497,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 19.9
+      "sec": 12.9
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -4506,7 +4535,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 150.2
+      "sec": 149.2
     },
     "viirs_af": {
       "status": "ok",
@@ -4519,12 +4548,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.0
+      "sec": 1.5
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -4653,7 +4682,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 40.4
+      "sec": 41.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -4691,7 +4720,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 132.8
+      "sec": 120.3
     },
     "viirs_af": {
       "status": "ok",
@@ -4704,12 +4733,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -4840,7 +4869,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 34.5
+      "sec": 19.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -4872,7 +4901,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 140.4
+      "sec": 141.2
     },
     "viirs_af": {
       "status": "ok",
@@ -4885,12 +4914,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -5024,7 +5053,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 21.6
+      "sec": 28.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -5056,7 +5085,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 153.9
+      "sec": 131.8
     },
     "viirs_af": {
       "status": "ok",
@@ -5069,12 +5098,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.4
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -5204,7 +5233,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 24.8
+      "sec": 26.3
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -5242,7 +5271,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 149.1
+      "sec": 133.5
     },
     "viirs_af": {
       "status": "ok",
@@ -5255,12 +5284,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -5385,7 +5414,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 18.4
+      "sec": 17.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -5423,7 +5452,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 157.2
+      "sec": 142.1
     },
     "viirs_af": {
       "status": "ok",
@@ -5436,12 +5465,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.5
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.4
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -5574,7 +5603,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 28.0
+      "sec": 13.2
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -5606,7 +5635,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 145.5
+      "sec": 147.0
     },
     "viirs_af": {
       "status": "ok",
@@ -5619,12 +5648,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 0.9
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -5752,7 +5781,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 21.5
+      "sec": 10.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -5778,7 +5807,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 156.4
+      "sec": 148.7
     },
     "viirs_af": {
       "status": "ok",
@@ -5924,7 +5953,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 42.7
+      "sec": 8.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -5956,7 +5985,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 135.1
+      "sec": 147.4
     },
     "viirs_af": {
       "status": "ok",
@@ -5969,12 +5998,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.6
+      "sec": 0.3
     },
     "mtg_fci": {
       "status": "no_data",
@@ -6108,7 +6137,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 33.3
+      "sec": 27.2
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -6146,7 +6175,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 125.1
+      "sec": 128.6
     },
     "viirs_af": {
       "status": "ok",
@@ -6159,7 +6188,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.0
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
@@ -6301,7 +6330,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 37.6
+      "sec": 38.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -6333,7 +6362,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 121.9
+      "sec": 116.8
     },
     "viirs_af": {
       "status": "ok",
@@ -6474,7 +6503,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 27.5
+      "sec": 24.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -6512,7 +6541,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 131.0
+      "sec": 130.6
     },
     "viirs_af": {
       "status": "ok",
@@ -6525,12 +6554,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -6660,7 +6689,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 22.6
+      "sec": 8.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -6692,7 +6721,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 136.3
+      "sec": 148.4
     },
     "viirs_af": {
       "status": "ok",
@@ -6705,12 +6734,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.1
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.3
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -6839,7 +6868,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 14.4
+      "sec": 10.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -6871,7 +6900,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 141.8
+      "sec": 145.1
     },
     "viirs_af": {
       "status": "ok",
@@ -6884,7 +6913,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.0
+      "sec": 1.2
     },
     "black_marble": {
       "status": "no_data",
@@ -7025,7 +7054,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 9.2
+      "sec": 17.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -7063,7 +7092,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 140.1
+      "sec": 137.2
     },
     "viirs_af": {
       "status": "ok",
@@ -7076,7 +7105,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.5
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
@@ -7214,7 +7243,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 25.2
+      "sec": 21.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -7252,7 +7281,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 132.9
+      "sec": 134.7
     },
     "viirs_af": {
       "status": "ok",
@@ -7265,7 +7294,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
@@ -7407,7 +7436,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 3.8
+      "sec": 13.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -7445,7 +7474,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 116.4
+      "sec": 140.6
     },
     "viirs_af": {
       "status": "ok",
@@ -7598,7 +7627,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 32.4
+      "sec": 33.3
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -7636,7 +7665,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 151.0
+      "sec": 139.0
     },
     "viirs_af": {
       "status": "ok",
@@ -7654,7 +7683,7 @@
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -7787,7 +7816,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 21.9
+      "sec": 13.2
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -7825,7 +7854,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 162.6
+      "sec": 160.1
     },
     "viirs_af": {
       "status": "ok",
@@ -7838,12 +7867,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -7969,7 +7998,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 25.5
+      "sec": 11.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -8001,7 +8030,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 158.4
+      "sec": 165.6
     },
     "viirs_af": {
       "status": "ok",
@@ -8014,12 +8043,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -8152,7 +8181,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 10.0
+      "sec": 12.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -8190,7 +8219,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 173.1
+      "sec": 161.3
     },
     "viirs_af": {
       "status": "ok",
@@ -8203,12 +8232,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -8341,7 +8370,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 19.8
+      "sec": 24.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -8373,7 +8402,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 164.1
+      "sec": 147.4
     },
     "viirs_af": {
       "status": "ok",
@@ -8386,7 +8415,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 0.7
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
@@ -8525,7 +8554,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 16.3
+      "sec": 10.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -8557,7 +8586,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 167.8
+      "sec": 163.6
     },
     "viirs_af": {
       "status": "ok",
@@ -8570,12 +8599,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.4
     },
     "mtg_fci": {
       "status": "no_data",
@@ -8709,7 +8738,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 13.1
+      "sec": 18.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -8735,7 +8764,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 169.2
+      "sec": 153.9
     },
     "viirs_af": {
       "status": "ok",
@@ -8748,12 +8777,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.5
+      "sec": 1.2
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -8886,7 +8915,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 8.0
+      "sec": 34.0
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -8924,7 +8953,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 175.4
+      "sec": 135.4
     },
     "viirs_af": {
       "status": "ok",
@@ -8937,12 +8966,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.9
     },
     "mtg_fci": {
       "status": "no_data",
@@ -9075,7 +9104,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 7.7
+      "sec": 33.0
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -9107,7 +9136,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 149.8
+      "sec": 138.2
     },
     "viirs_af": {
       "status": "ok",
@@ -9258,7 +9287,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 9.0
+      "sec": 9.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -9290,7 +9319,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 147.2
+      "sec": 165.4
     },
     "viirs_af": {
       "status": "ok",
@@ -9303,12 +9332,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.0
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -9435,7 +9464,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 12.3
+      "sec": 28.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -9467,7 +9496,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 144.3
+      "sec": 145.6
     },
     "viirs_af": {
       "status": "ok",
@@ -9480,7 +9509,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.5
     },
     "black_marble": {
       "status": "no_data",
@@ -9609,7 +9638,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 9.4
+      "sec": 16.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -9647,7 +9676,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 145.7
+      "sec": 153.9
     },
     "viirs_af": {
       "status": "ok",
@@ -9660,12 +9689,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.7
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -9794,7 +9823,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 22.1
+      "sec": 25.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -9832,7 +9861,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 130.8
+      "sec": 145.1
     },
     "viirs_af": {
       "status": "ok",
@@ -9845,7 +9874,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
@@ -9980,7 +10009,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 27.3
+      "sec": 34.9
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -10018,7 +10047,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 128.1
+      "sec": 135.6
     },
     "viirs_af": {
       "status": "ok",
@@ -10031,12 +10060,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -10172,7 +10201,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 20.0
+      "sec": 13.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -10210,7 +10239,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 134.6
+      "sec": 159.4
     },
     "viirs_af": {
       "status": "ok",
@@ -10228,7 +10257,7 @@
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.5
     },
     "mtg_fci": {
       "status": "no_data",
@@ -10355,7 +10384,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 22.6
+      "sec": 25.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -10393,7 +10422,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 146.7
+      "sec": 138.2
     },
     "viirs_af": {
       "status": "ok",
@@ -10406,7 +10435,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
@@ -10540,7 +10569,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 19.2
+      "sec": 17.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -10578,7 +10607,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 133.1
+      "sec": 165.6
     },
     "viirs_af": {
       "status": "ok",
@@ -10726,7 +10755,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 33.2
+      "sec": 14.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -10758,7 +10787,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 136.7
+      "sec": 150.6
     },
     "viirs_af": {
       "status": "ok",
@@ -10911,7 +10940,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 26.3
+      "sec": 29.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -10937,7 +10966,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 142.9
+      "sec": 136.2
     },
     "viirs_af": {
       "status": "ok",
@@ -10950,12 +10979,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.2
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.9
     },
     "mtg_fci": {
       "status": "no_data",
@@ -11072,7 +11101,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 8.9
+      "sec": 13.2
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -11104,7 +11133,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 160.4
+      "sec": 150.8
     },
     "viirs_af": {
       "status": "ok",
@@ -11117,7 +11146,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.0
     },
     "black_marble": {
       "status": "no_data",
@@ -11245,7 +11274,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 13.7
+      "sec": 24.0
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -11283,7 +11312,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 155.7
+      "sec": 140.3
     },
     "viirs_af": {
       "status": "ok",
@@ -11296,12 +11325,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.1
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.3
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -11424,7 +11453,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 18.7
+      "sec": 11.0
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -11462,7 +11491,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 149.7
+      "sec": 152.3
     },
     "viirs_af": {
       "status": "ok",
@@ -11597,7 +11626,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 17.0
+      "sec": 20.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -11635,7 +11664,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 151.1
+      "sec": 141.6
     },
     "viirs_af": {
       "status": "ok",
@@ -11648,7 +11677,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.4
     },
     "black_marble": {
       "status": "no_data",
@@ -11775,7 +11804,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 7.0
+      "sec": 7.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -11813,7 +11842,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 161.9
+      "sec": 145.7
     },
     "viirs_af": {
       "status": "ok",
@@ -11954,7 +11983,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 7.2
+      "sec": 21.0
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -11986,7 +12015,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 163.2
+      "sec": 129.1
     },
     "viirs_af": {
       "status": "ok",
@@ -12004,7 +12033,7 @@
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 1.1
     },
     "mtg_fci": {
       "status": "no_data",
@@ -12138,7 +12167,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 12.9
+      "sec": 18.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -12176,7 +12205,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 156.4
+      "sec": 133.4
     },
     "viirs_af": {
       "status": "ok",
@@ -12189,7 +12218,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 0.9
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
@@ -12319,7 +12348,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 26.5
+      "sec": 19.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -12357,7 +12386,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 142.1
+      "sec": 132.5
     },
     "viirs_af": {
       "status": "ok",
@@ -12375,7 +12404,7 @@
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.4
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -12510,7 +12539,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 17.8
+      "sec": 22.2
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -12548,7 +12577,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 150.6
+      "sec": 128.2
     },
     "viirs_af": {
       "status": "ok",
@@ -12561,7 +12590,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.0
+      "sec": 1.2
     },
     "black_marble": {
       "status": "no_data",
@@ -12699,7 +12728,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 32.5
+      "sec": 9.2
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -12731,7 +12760,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 134.7
+      "sec": 143.3
     },
     "viirs_af": {
       "status": "ok",
@@ -12744,12 +12773,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.6
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 0.5
     },
     "mtg_fci": {
       "status": "no_data",
@@ -12881,7 +12910,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 20.9
+      "sec": 11.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -12913,7 +12942,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 146.3
+      "sec": 140.7
     },
     "viirs_af": {
       "status": "ok",
@@ -12926,12 +12955,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.5
+      "sec": 0.9
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 1.2
+      "sec": 0.9
     },
     "mtg_fci": {
       "status": "no_data",
@@ -13062,7 +13091,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 8.9
+      "sec": 14.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -13100,7 +13129,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 160.6
+      "sec": 136.4
     },
     "viirs_af": {
       "status": "ok",
@@ -13113,12 +13142,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.7
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.3
+      "sec": 0.5
     },
     "mtg_fci": {
       "status": "no_data",
@@ -13251,7 +13280,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 24.3
+      "sec": 25.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -13289,7 +13318,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 142.0
+      "sec": 122.6
     },
     "viirs_af": {
       "status": "ok",
@@ -13302,12 +13331,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.5
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.9
     },
     "mtg_fci": {
       "status": "no_data",
@@ -13440,7 +13469,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 23.5
+      "sec": 11.0
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -13472,7 +13501,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 141.0
+      "sec": 168.9
     },
     "viirs_af": {
       "status": "ok",
@@ -13485,7 +13514,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.5
     },
     "black_marble": {
       "status": "no_data",
@@ -13624,7 +13653,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 29.5
+      "sec": 21.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -13656,7 +13685,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 136.5
+      "sec": 158.5
     },
     "viirs_af": {
       "status": "ok",
@@ -13674,7 +13703,7 @@
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -13808,7 +13837,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 15.8
+      "sec": 22.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -13840,7 +13869,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 149.8
+      "sec": 157.4
     },
     "viirs_af": {
       "status": "ok",
@@ -13853,7 +13882,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.1
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
@@ -13988,7 +14017,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 18.7
+      "sec": 27.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -14020,7 +14049,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 146.0
+      "sec": 151.4
     },
     "viirs_af": {
       "status": "ok",
@@ -14033,12 +14062,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.5
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.9
     },
     "mtg_fci": {
       "status": "no_data",
@@ -14169,7 +14198,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 11.8
+      "sec": 9.3
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -14201,7 +14230,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 152.1
+      "sec": 171.2
     },
     "viirs_af": {
       "status": "ok",
@@ -14214,12 +14243,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.5
+      "sec": 0.9
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.5
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -14351,7 +14380,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 8.2
+      "sec": 31.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -14383,7 +14412,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 158.6
+      "sec": 146.8
     },
     "viirs_af": {
       "status": "ok",
@@ -14396,7 +14425,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.2
+      "sec": 2.5
     },
     "black_marble": {
       "status": "no_data",
@@ -14526,7 +14555,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 13.1
+      "sec": 24.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -14558,7 +14587,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 152.0
+      "sec": 154.8
     },
     "viirs_af": {
       "status": "ok",
@@ -14571,12 +14600,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.1
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -14706,7 +14735,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 37.7
+      "sec": 36.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -14738,7 +14767,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 128.9
+      "sec": 144.8
     },
     "viirs_af": {
       "status": "ok",
@@ -14751,12 +14780,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.5
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -14886,7 +14915,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 23.8
+      "sec": 27.9
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -14918,7 +14947,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 144.5
+      "sec": 154.0
     },
     "viirs_af": {
       "status": "ok",
@@ -14931,12 +14960,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.2
+      "sec": 2.2
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.9
+      "sec": 0.4
     },
     "mtg_fci": {
       "status": "no_data",
@@ -15063,7 +15092,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 30.4
+      "sec": 25.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -15095,7 +15124,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 137.3
+      "sec": 155.5
     },
     "viirs_af": {
       "status": "ok",
@@ -15108,12 +15137,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 2.6
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 1.2
     },
     "mtg_fci": {
       "status": "no_data",
@@ -15236,7 +15265,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 8.2
+      "sec": 14.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -15274,7 +15303,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 157.0
+      "sec": 164.1
     },
     "viirs_af": {
       "status": "ok",
@@ -15292,7 +15321,7 @@
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.3
     },
     "mtg_fci": {
       "status": "no_data",
@@ -15416,7 +15445,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 13.0
+      "sec": 14.2
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -15448,7 +15477,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 154.1
+      "sec": 171.2
     },
     "viirs_af": {
       "status": "ok",
@@ -15461,7 +15490,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 0.9
+      "sec": 1.0
     },
     "black_marble": {
       "status": "no_data",
@@ -15591,7 +15620,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 20.8
+      "sec": 26.0
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -15629,7 +15658,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 146.0
+      "sec": 155.2
     },
     "viirs_af": {
       "status": "ok",
@@ -15642,12 +15671,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.1
+      "sec": 2.5
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.9
     },
     "mtg_fci": {
       "status": "no_data",
@@ -15775,7 +15804,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 8.2
+      "sec": 40.4
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -15807,7 +15836,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 162.3
+      "sec": 139.9
     },
     "viirs_af": {
       "status": "ok",
@@ -15820,7 +15849,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.5
     },
     "black_marble": {
       "status": "no_data",
@@ -15947,7 +15976,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 33.2
+      "sec": 20.7
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -15979,7 +16008,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 133.4
+      "sec": 162.2
     },
     "viirs_af": {
       "status": "ok",
@@ -15992,7 +16021,7 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.1
     },
     "black_marble": {
       "status": "no_data",
@@ -16120,7 +16149,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 7.8
+      "sec": 47.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -16158,7 +16187,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 159.9
+      "sec": 175.9
     },
     "viirs_af": {
       "status": "ok",
@@ -16306,7 +16335,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 30.9
+      "sec": 34.0
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -16344,7 +16373,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 130.7
+      "sec": 136.2
     },
     "viirs_af": {
       "status": "ok",
@@ -16357,12 +16386,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.4
+      "sec": 1.2
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -16489,7 +16518,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 15.6
+      "sec": 30.8
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -16527,7 +16556,7 @@
       "has_anomaly": true,
       "combustion_signal_tropomi": true,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 148.7
+      "sec": 138.7
     },
     "viirs_af": {
       "status": "ok",
@@ -16545,7 +16574,7 @@
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.4
     },
     "mtg_fci": {
       "status": "no_data",
@@ -16673,7 +16702,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 29.0
+      "sec": 32.1
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -16699,7 +16728,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 135.3
+      "sec": 138.3
     },
     "viirs_af": {
       "status": "ok",
@@ -16847,7 +16876,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 12.8
+      "sec": 38.2
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -16879,7 +16908,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 153.5
+      "sec": 128.5
     },
     "viirs_af": {
       "status": "ok",
@@ -16892,12 +16921,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.6
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.3
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
@@ -17027,7 +17056,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 12.9
+      "sec": 28.6
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -17059,7 +17088,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 150.9
+      "sec": 143.3
     },
     "viirs_af": {
       "status": "ok",
@@ -17072,12 +17101,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.0
+      "sec": 1.3
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.8
     },
     "mtg_fci": {
       "status": "no_data",
@@ -17209,7 +17238,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 15.6
+      "sec": 68.2
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -17241,7 +17270,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 147.2
+      "sec": 184.1
     },
     "viirs_af": {
       "status": "ok",
@@ -17254,12 +17283,12 @@
       "max_frp_mw": 0.0,
       "viirs_active_fire": false,
       "note": "Per-granule HDF5 read; FP_confidence>=7 = high-confidence fire pixel.",
-      "sec": 1.3
+      "sec": 1.2
     },
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.7
+      "sec": 0.4
     },
     "mtg_fci": {
       "status": "no_data",
@@ -17387,7 +17416,7 @@
       "n_hits": 0,
       "has_anomaly": false,
       "note": "Per-scene SLSTR FRP netcdf read; FRP pixels within bbox.",
-      "sec": 22.4
+      "sec": 60.5
     },
     "s3_slstr_lst": {
       "status": "ok",
@@ -17413,7 +17442,7 @@
       "has_anomaly": false,
       "combustion_signal_tropomi": false,
       "note": "Per-pixel TROPOMI netcdf read; 2\u03c3 above 30d baseline = combustion.",
-      "sec": 153.2
+      "sec": 163.6
     },
     "viirs_af": {
       "status": "ok",
@@ -17431,7 +17460,7 @@
     "black_marble": {
       "status": "no_data",
       "reason": "no pre granules pulled",
-      "sec": 0.8
+      "sec": 0.7
     },
     "mtg_fci": {
       "status": "no_data",
